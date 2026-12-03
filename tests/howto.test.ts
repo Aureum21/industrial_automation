@@ -60,6 +60,7 @@ const REDUNDANT_BY_DESIGN = new Set([
   'cip-clean-in-place-sequence finalRinse.Q->notRinsed.A', // the finished cycle also closes the water valve
   'vfd-preset-speeds-selector zero.Q->gate.A', // an unwired analog input also reads 0; kept for readability
   'conveyor-two-speed-by-backlog zero.Q->gate.A', // same
+  'energy-meter-integrate-power-kwh zero.Q->total.B', // same
 ]);
 
 test('every wire in every how-to circuit is covered by a scenario', () => {

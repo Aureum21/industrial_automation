@@ -28,7 +28,7 @@ export const HOW_TO_CATEGORIES: { title: string; blurb: string; slugs: string[] 
   {
     title: 'Control loops and analog signals',
     blurb: 'PID control, ramps, scaling, filtering and calculations.',
-    slugs: ['pi-temperature-control-explained', 'p-vs-pi-control-steady-state-error', 'kiln-temperature-ramp-soak-controller', 'pump-pressure-control-pid-vfd', 'plc-analog-output-scaling-4-20ma', 'median-select-redundant-transmitters', 'horizontal-tank-volume-from-level', 'square-root-extraction-dp-flow', 'moving-average-vs-low-pass-filter'],
+    slugs: ['pi-temperature-control-explained', 'p-vs-pi-control-steady-state-error', 'kiln-temperature-ramp-soak-controller', 'pump-pressure-control-pid-vfd', 'plc-analog-output-scaling-4-20ma', 'median-select-redundant-transmitters', 'horizontal-tank-volume-from-level', 'square-root-extraction-dp-flow', 'moving-average-vs-low-pass-filter', 'ratio-control-chemical-dosing', 'split-range-control-heating-cooling', 'override-control-low-select', 'rate-of-change-alarm', 'pipeline-leak-detection-flow-balance', 'tank-time-to-full-estimate', 'pump-minimum-flow-bypass-valve', 'dew-point-calculation-condensation-alarm', 'energy-meter-integrate-power-kwh', 'pt100-resistance-to-temperature'],
   },
   {
     title: 'Alarms, safety and indication',
