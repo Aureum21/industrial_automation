@@ -8,7 +8,7 @@ _Updated 3 December 2026. Everything below was checked against the code and the 
 | Repository | https://github.com/Aureum21/industrial_automation, branch `main` (every push deploys to production on Vercel) |
 | Public author name | `alex_eng_aut` (owner account) |
 | Hosting | Vercel (Next.js) + Neon Postgres |
-| Tests | 338 automated tests, all passing |
+| Tests | 458 automated tests, all passing |
 
 ## 1. What the site is
 
