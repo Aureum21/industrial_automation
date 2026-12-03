@@ -61,6 +61,12 @@ const REDUNDANT_BY_DESIGN = new Set([
   'vfd-preset-speeds-selector zero.Q->gate.A', // an unwired analog input also reads 0; kept for readability
   'conveyor-two-speed-by-backlog zero.Q->gate.A', // same
   'energy-meter-integrate-power-kwh zero.Q->total.B', // same
+  'plc-program-vending-machine zero.Q->hasCredit.B', // an unwired analog input reads 0 anyway; the constant documents the threshold
+  'plc-program-coffee-machine brewTime.Q->notBrewed.A', // the finish reset stops the pump one scan later anyway; kept for a clean step boundary
+  'parking-bay-guidance-free-spaces zero.Q->n1.A', // unwired analog reads 0 anyway
+  'parking-bay-guidance-free-spaces zero.Q->n2.A', // same
+  'parking-bay-guidance-free-spaces zero.Q->n3.A', // same
+  'parking-bay-guidance-free-spaces zero.Q->n4.A', // same
 ]);
 
 test('every wire in every how-to circuit is covered by a scenario', () => {

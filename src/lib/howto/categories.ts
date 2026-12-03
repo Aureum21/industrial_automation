@@ -13,12 +13,12 @@ export const HOW_TO_CATEGORIES: { title: string; blurb: string; slugs: string[] 
   {
     title: 'Machines and sequences',
     blurb: 'The classic PLC exercises: timed and step sequences.',
-    slugs: ['plc-program-traffic-light', 'four-way-traffic-light-intersection-plc', 'plc-program-drilling-machine', 'plc-program-hydraulic-press', 'punch-press-single-cycle-anti-repeat', 'plc-program-pedestrian-crossing', 'plc-program-car-wash', 'plc-program-washing-machine', 'plc-program-garage-door', 'automatic-sliding-door-plc', 'plc-program-two-floor-elevator', 'pneumatic-cylinder-extend-retract-plc', 'airlock-door-interlock-plc', 'parking-boom-barrier-plc', 'rotary-indexing-table-plc', 'plc-program-microwave-oven'],
+    slugs: ['plc-program-traffic-light', 'four-way-traffic-light-intersection-plc', 'plc-program-drilling-machine', 'plc-program-hydraulic-press', 'punch-press-single-cycle-anti-repeat', 'plc-program-pedestrian-crossing', 'plc-program-car-wash', 'plc-program-washing-machine', 'plc-program-garage-door', 'automatic-sliding-door-plc', 'plc-program-two-floor-elevator', 'pneumatic-cylinder-extend-retract-plc', 'airlock-door-interlock-plc', 'parking-boom-barrier-plc', 'rotary-indexing-table-plc', 'plc-program-microwave-oven', 'plc-program-vending-machine', 'plc-program-coffee-machine', 'railway-level-crossing-control', 'escalator-energy-saving-presence', 'seat-belt-warning-logic'],
   },
   {
     title: 'Conveyors and packaging',
     blurb: 'Filling, sorting, counting and line control.',
-    slugs: ['plc-program-bottle-filling', 'plc-program-conveyor-sorting-boxes', 'plc-program-packaging-counter', 'sequential-conveyor-start-stop', 'conveyor-jam-detection-plc', 'parking-lot-counter-plc', 'shift-register-reject-conveyor', 'belt-slip-underspeed-detection', 'production-counter-reject-rate', 'conveyor-pre-start-warning-horn', 'flow-meter-pulse-totalizer-batch', 'zero-pressure-accumulation-conveyor-zones', 'crane-hoist-up-down-limits-overload', 'conveyor-two-speed-by-backlog', 'delayed-pulse-glue-dispenser-conveyor'],
+    slugs: ['plc-program-bottle-filling', 'plc-program-conveyor-sorting-boxes', 'plc-program-packaging-counter', 'sequential-conveyor-start-stop', 'conveyor-jam-detection-plc', 'parking-lot-counter-plc', 'shift-register-reject-conveyor', 'belt-slip-underspeed-detection', 'production-counter-reject-rate', 'conveyor-pre-start-warning-horn', 'flow-meter-pulse-totalizer-batch', 'zero-pressure-accumulation-conveyor-zones', 'crane-hoist-up-down-limits-overload', 'conveyor-two-speed-by-backlog', 'delayed-pulse-glue-dispenser-conveyor', 'parking-bay-guidance-free-spaces'],
   },
   {
     title: 'Tanks, pumps and process',
@@ -33,7 +33,7 @@ export const HOW_TO_CATEGORIES: { title: string; blurb: string; slugs: string[] 
   {
     title: 'Alarms, safety and indication',
     blurb: 'Alarm handling, voting, stack lights and monitoring.',
-    slugs: ['alarm-horn-acknowledge-flashing-light', 'machine-stack-light-tower-plc', '2oo3-voting-logic-plc', 'plc-run-hour-meter-maintenance', 'analog-alarm-delay-deadband', 'street-light-automatic-dusk-dawn', 'burner-management-purge-ignition-sequence', 'first-out-alarm-trip-indication', 'lamp-test-indicator-lights-plc'],
+    slugs: ['alarm-horn-acknowledge-flashing-light', 'machine-stack-light-tower-plc', '2oo3-voting-logic-plc', 'plc-run-hour-meter-maintenance', 'analog-alarm-delay-deadband', 'street-light-automatic-dusk-dawn', 'burner-management-purge-ignition-sequence', 'first-out-alarm-trip-indication', 'lamp-test-indicator-lights-plc', 'security-alarm-entry-exit-delay'],
   },
   {
     title: 'Basic techniques',
@@ -43,6 +43,6 @@ export const HOW_TO_CATEGORIES: { title: string; blurb: string; slugs: string[] 
   {
     title: 'Home, garden and building',
     blurb: 'Projects for Arduino and building automation.',
-    slugs: ['egg-incubator-controller-arduino-plc', 'automatic-irrigation-soil-moisture', 'bathroom-exhaust-fan-humidity-timer', 'day-night-thermostat-setback', 'automatic-soap-dispenser-sensor', 'co2-demand-controlled-ventilation', 'awning-wind-sun-automation', 'swimming-pool-pump-chlorinator-control', 'quiz-buzzer-first-to-press-plc', 'people-counter-direction-two-sensors'],
+    slugs: ['egg-incubator-controller-arduino-plc', 'automatic-irrigation-soil-moisture', 'bathroom-exhaust-fan-humidity-timer', 'day-night-thermostat-setback', 'automatic-soap-dispenser-sensor', 'co2-demand-controlled-ventilation', 'awning-wind-sun-automation', 'swimming-pool-pump-chlorinator-control', 'quiz-buzzer-first-to-press-plc', 'people-counter-direction-two-sensors', 'thermostat-window-open-detection', 'aquarium-controller-arduino-plc', 'grow-light-photoperiod-timer'],
   },
 ];
