@@ -8,17 +8,17 @@ export const HOW_TO_CATEGORIES: { title: string; blurb: string; slugs: string[] 
   {
     title: 'Motor control',
     blurb: 'Start/stop, reversing, starters and selector switches.',
-    slugs: ['start-stop-motor-control-seal-in', 'motor-forward-reverse-interlock', 'star-delta-starter-plc-program', 'jog-and-run-motor-control', 'hand-off-auto-hoa-switch-plc', 'motor-fail-to-start-feedback-alarm', 'emergency-stop-reset-plc-program', 'lube-oil-pump-permissive-motor', 'two-hand-control-anti-tie-down'],
+    slugs: ['start-stop-motor-control-seal-in', 'motor-forward-reverse-interlock', 'star-delta-starter-plc-program', 'jog-and-run-motor-control', 'hand-off-auto-hoa-switch-plc', 'motor-fail-to-start-feedback-alarm', 'emergency-stop-reset-plc-program', 'lube-oil-pump-permissive-motor', 'two-hand-control-anti-tie-down', 'motor-thermistor-ptc-protection', 'soft-starter-bypass-contactor', 'vfd-preset-speeds-selector', 'two-speed-dahlander-motor-control', 'staggered-restart-after-power-failure', 'limit-motor-starts-per-hour', 'auto-reversing-mixer-motor'],
   },
   {
     title: 'Machines and sequences',
     blurb: 'The classic PLC exercises: timed and step sequences.',
-    slugs: ['plc-program-traffic-light', 'four-way-traffic-light-intersection-plc', 'plc-program-drilling-machine', 'plc-program-hydraulic-press', 'plc-program-pedestrian-crossing', 'plc-program-car-wash', 'plc-program-washing-machine', 'plc-program-garage-door', 'automatic-sliding-door-plc', 'plc-program-two-floor-elevator', 'pneumatic-cylinder-extend-retract-plc', 'airlock-door-interlock-plc', 'parking-boom-barrier-plc', 'rotary-indexing-table-plc', 'plc-program-microwave-oven'],
+    slugs: ['plc-program-traffic-light', 'four-way-traffic-light-intersection-plc', 'plc-program-drilling-machine', 'plc-program-hydraulic-press', 'punch-press-single-cycle-anti-repeat', 'plc-program-pedestrian-crossing', 'plc-program-car-wash', 'plc-program-washing-machine', 'plc-program-garage-door', 'automatic-sliding-door-plc', 'plc-program-two-floor-elevator', 'pneumatic-cylinder-extend-retract-plc', 'airlock-door-interlock-plc', 'parking-boom-barrier-plc', 'rotary-indexing-table-plc', 'plc-program-microwave-oven'],
   },
   {
     title: 'Conveyors and packaging',
     blurb: 'Filling, sorting, counting and line control.',
-    slugs: ['plc-program-bottle-filling', 'plc-program-conveyor-sorting-boxes', 'plc-program-packaging-counter', 'sequential-conveyor-start-stop', 'conveyor-jam-detection-plc', 'parking-lot-counter-plc', 'shift-register-reject-conveyor', 'belt-slip-underspeed-detection', 'production-counter-reject-rate', 'conveyor-pre-start-warning-horn', 'flow-meter-pulse-totalizer-batch', 'zero-pressure-accumulation-conveyor-zones', 'crane-hoist-up-down-limits-overload'],
+    slugs: ['plc-program-bottle-filling', 'plc-program-conveyor-sorting-boxes', 'plc-program-packaging-counter', 'sequential-conveyor-start-stop', 'conveyor-jam-detection-plc', 'parking-lot-counter-plc', 'shift-register-reject-conveyor', 'belt-slip-underspeed-detection', 'production-counter-reject-rate', 'conveyor-pre-start-warning-horn', 'flow-meter-pulse-totalizer-batch', 'zero-pressure-accumulation-conveyor-zones', 'crane-hoist-up-down-limits-overload', 'conveyor-two-speed-by-backlog', 'delayed-pulse-glue-dispenser-conveyor'],
   },
   {
     title: 'Tanks, pumps and process',

@@ -58,6 +58,8 @@ const REDUNDANT_BY_DESIGN = new Set([
   'filter-backwash-sequence-plc rinseTime.Q->notRinseDone.A', // the finished sequence also closes the rinse valve
   'conveyor-pre-start-warning-horn tripped.Q->notTripped.A', // reset-dominant latch already refuses Start
   'cip-clean-in-place-sequence finalRinse.Q->notRinsed.A', // the finished cycle also closes the water valve
+  'vfd-preset-speeds-selector zero.Q->gate.A', // an unwired analog input also reads 0; kept for readability
+  'conveyor-two-speed-by-backlog zero.Q->gate.A', // same
 ]);
 
 test('every wire in every how-to circuit is covered by a scenario', () => {
