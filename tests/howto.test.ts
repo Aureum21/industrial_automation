@@ -67,6 +67,9 @@ const REDUNDANT_BY_DESIGN = new Set([
   'parking-bay-guidance-free-spaces zero.Q->n2.A', // same
   'parking-bay-guidance-free-spaces zero.Q->n3.A', // same
   'parking-bay-guidance-free-spaces zero.Q->n4.A', // same
+  'peak-hold-press-force-monitoring zero.Q->base.B', // unwired analog reads 0 anyway
+  'cold-room-defrost-cycle coldLimit.Q->coilCold.B', // same: the 0 °C constant documents the threshold
+  'pallet-stretch-wrapper-sequence bottom.Q->notBottom.A', // the cycle reset one scan later also stops the carriage
   'injection-moulding-machine-cycle-plc ejectT.Q->notEjected.A', // the cycle reset one scan later also drops the ejector; kept for a clean step boundary
 ]);
 
