@@ -1,86 +1,113 @@
-# AutomationHub: engineering handover
+# AutomationHub: project handover
 
-Live site: https://www.industrialautomation.website · Repository: https://github.com/Aureum21/industrial_automation · Author: alex_eng_aut
+_Updated 3 December 2026. Everything below was checked against the code and the live site on that date._
 
-## What it is
+| | |
+|---|---|
+| Live site | https://www.industrialautomation.website (status: `/api/health` reports `ok`, database `up`) |
+| Repository | https://github.com/Aureum21/industrial_automation, branch `main` (every push deploys to production on Vercel) |
+| Public author name | `alex_eng_aut` (owner account) |
+| Hosting | Vercel (Next.js) + Neon Postgres |
+| Tests | 338 automated tests, all passing |
 
-A browser-based place to learn industrial control logic by building it:
+## 1. What the site is
 
-- **Challenges** (`/challenges`): auto-graded exercises. The learner wires logic between fixed inputs and outputs, presses Check, and timed test scenarios report exactly what fails.
-- **Logic Lab** (`/lab`): function-block editor with a deterministic scan-cycle simulator, HMI builder, logic analyzer, shareable links and Arduino export.
-- **Masterclasses** (`/blogs`, `/post/[slug]`): long-form articles with embedded live labs. 11 built-in, plus community articles from the Studio (`/write`).
+A free, browser-based place to learn industrial control logic (PLC programming) by building and running it. Nothing to install.
 
-## Architecture
+| Section | URL | What it offers |
+|---|---|---|
+| How-to guides | `/how-to` | **100** classic PLC programs (traffic light, star-delta, PID, CIP…), each with a live circuit, ladder view, steps, mistakes, FAQ and generated Arduino code. The main search-traffic entry point. |
+| Challenges | `/challenges` | 14 auto-graded exercises. Progress syncs to the account when signed in. |
+| Logic Lab | `/lab` | Function-block editor and simulator: ladder view, HMI builder, logic analyzer, share links, embed code, Arduino export, publish to gallery. |
+| Block library | `/library`, `/library/<block>` | A page for each of the 74 blocks, with a live demo. |
+| Gallery | `/gallery` | Community circuits: publish, run, open a copy (fork), delete (author or owner). |
+| Masterclasses | `/blogs`, `/post/<slug>` | 11 long articles with embedded labs, plus community articles written in the Studio (`/write`). |
+| Embed widget | `/embed#c=…` | Read-only, runnable circuit for other websites (iframe). |
 
-See the README for the directory map. The important boundaries:
+## 2. Accounts and access
+
+- **Owner account** `alex_eng_aut`. It can edit or delete every article and gallery circuit. Others edit only their own.
+- **Google Search Console**: property `https://www.industrialautomation.website/`, owned by the Google account used on 21 Nov 2026. Verified with `public/google61c0b33a2443c7b1.html`; **do not delete that file**. The sitemap is submitted.
+- **Vercel** and **Neon**: in the owner's accounts. Production secrets are in Vercel environment variables, never in the repository.
+
+Environment variables (see `.env.example`):
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | Neon connection string. Without it the site runs read-only (simulator, guides, built-in articles, challenges). |
+| `OWNER_INITIAL_PASSWORD` | Fresh databases only: creates the owner account on first start. Remove it after the first sign-in. |
+| `NEON_FETCH_ENDPOINT` | Local development only: points the Neon driver at `scripts/local-db-proxy.mjs`. |
+
+## 3. Technology and architecture
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, React Flow (`@xyflow/react`), Neon serverless Postgres, zod. Read `node_modules/next/dist/docs` before relying on Next.js behaviour (see `AGENTS.md`).
 
 | Layer | Where | Rules |
-| --- | --- | --- |
-| Simulator | `src/lib/LogicEngine.ts`, `src/lib/automation/` | Pure TypeScript, no React. Deterministic: same circuit + inputs = same outputs. Editing previews outputs but never changes block memory; only `tick()` does. |
-| Arduino export | `src/lib/codegen/arduinoGenerator.ts` | Must behave scan-for-scan like the engine. Guarded by `tests/arduino_parity.test.ts`, which compiles sketches with g++ and compares every signal. Unsupported blocks emit `#error`. |
-| Challenges | `src/lib/challenges/` | Content in `catalog.ts`, grader in `grader.ts`. Reference solutions live only in `tests/challenges.test.ts`. |
-| Server | `src/server/` (server-only) | DB access, migrations, sessions, business rules. API routes in `src/app/api/` stay thin. |
-| Shared | `src/shared/` | Types, permissions, zod validation, URL safety. Used by both sides; the server always re-checks. |
-| Client API | `src/lib/api/client.ts` | The only place the browser calls the API. |
+|---|---|---|
+| Simulator | `src/lib/LogicEngine.ts`, `src/lib/automation/` | Pure TypeScript, deterministic, 100 ms scan in the UI. Feedback must go through a scan-delay block (or a transfer function). Editing previews outputs but never changes block memory. |
+| Arduino export | `src/lib/codegen/arduinoGenerator.ts` | Must match the simulator scan for scan; `tests/arduino_parity.test.ts` compiles sketches with g++ and compares every signal. |
+| Ladder view | `src/lib/automation/ladder.ts`, `src/components/lab/LadderView.tsx` | Generated from the function blocks; contacts of inputs are clickable. |
+| Challenges | `src/lib/challenges/` | Content in `catalog.ts`, grader in `grader.ts`; reference solutions only in `tests/challenges.test.ts`. |
+| How-to guides | `src/lib/howto/` | See section 5. |
+| Server | `src/server/` (server-only) | Database, migrations, sessions, rate limits, business rules. API routes in `src/app/api/` stay thin. |
+| Shared | `src/shared/` | Types, permissions, zod validation, URL safety; the server always re-checks. |
+| Browser API client | `src/lib/api/client.ts` | The only place the browser calls the API. Responses are `{ data }` or `{ error: { message } }`. |
 
-## Data and auth
+**Database.** Migrations in `src/server/db/migrations.ts` run once on the first request and are recorded in `schema_migrations`; they are append-only. Applied so far: `001_initial_schema`, `002_owner_flag`, `003_hashed_sessions`, `004_strip_author_email_from_articles`, `005_rate_limits`, `006_challenge_progress`, `007_gallery_circuits`.
 
-- Neon Postgres via `@neondatabase/serverless`. Migrations in `src/server/db/migrations.ts` run on first request and are recorded in `schema_migrations`. Append only.
-- Tables: `users` (with `is_owner`), `sessions` (SHA-256 of the cookie token), `articles` (document JSON in `content_json`, `author_id`), `article_views`.
-- Session cookie `ah_session`: HttpOnly, SameSite=Lax, 30 days.
-- Owner account: username `alex_eng_aut`. The owner may edit every article including the built-in masterclasses; everyone else edits only their own. Non-owners always publish under their username.
-- Without `DATABASE_URL` the site runs read-only (simulator, built-in articles, challenges).
+**Security.** Sessions use the HttpOnly cookie `ah_session`; only the SHA-256 of the token is stored, and sessions last 30 days. Passwords are hashed with scrypt. Rate limits (`src/server/rateLimit.ts`) cover sign-in, sign-up, password change, publishing, gallery and progress. Every page except `/embed` refuses to be framed, and pages send nosniff and a referrer policy.
 
-## Quality gates
+## 4. Working on it
 
 ```sh
-npm test            # unit + parity + challenge tests (needs g++ for parity; skipped otherwise)
+npm install
+npm run dev               # http://localhost:3000
+npm test                  # all tests (parity tests need g++)
 npm run typecheck
-npm run lint        # must have 0 errors
+npm run lint              # must report 0 errors (32 known warnings)
 npm run build
-npm run smoke:api   # end-to-end API checks against a local DB (scripts/smoke-fixtures.sh)
+npm run smoke:api         # 71 end-to-end API checks against a local Postgres
 ```
 
-## Known gaps and next steps
+Local database for the smoke test: Postgres on port 5433, then `PSQL="psql -h /tmp -p 5433 -U app" bash scripts/smoke-fixtures.sh`, `npm run db:proxy`, and start the app with `DATABASE_URL=postgres://app@localhost:5433/automationhub NEON_FETCH_ENDPOINT=http://localhost:4444/sql`.
 
-- Challenge progress is stored per browser; sync it to accounts.
-- Ladder-diagram view of the same engine (most job ads ask for ladder).
-- Web Serial "hardware in the loop" for the Arduino export.
-- Not yet exportable to Arduino: RANDOM, stairway/multifunction switches, calendar timers, frequency trigger, message/softkey blocks, and simulation-only plant models (DC motor, servo, kinematics).
-- No rate limiting on sign-in/sign-up yet; add before promoting the Studio widely.
-- Several masterclasses present incident stories without sources; verify or label them as illustrative.
+**Before every push:** tests, typecheck, lint, build. A push to `main` goes live within about two minutes. Commit as `alex_eng_aut`.
+
+## 5. How-to guides (the SEO content system)
+
+- Data: `src/lib/howto/catalog.ts` plus `batch2.ts` … `batch11.ts`. Categories: `categories.ts`. Type: `types.ts`.
+- Page: `src/app/how-to/[slug]/page.tsx`. It renders the answer, a live circuit (ladder view first unless there are analog inputs), I/O table, explanation, steps, mistakes, generated Arduino code, FAQ (with FAQPage JSON-LD) and related links. The page also has an Open Graph image.
+- **Verification** (`tests/howto.test.ts`) runs for every guide:
+  1. the circuit passes its scenarios (checks at time points, `during` on-share checks, `never` rules checked on every scan);
+  2. it exports to an Arduino Uno with no issues;
+  3. **wire coverage**: deleting any single wire must make a scenario fail. Intentional backup wiring is listed in `REDUNDANT_BY_DESIGN` with a reason, and wires into display-only outputs are skipped;
+  4. every guide is in exactly one category.
+- **Adding a guide:** write it in a batch file, add the slug to a category, then run `node --experimental-strip-types --test tests/howto.test.ts`. If coverage fails, add a scenario step or simplify the circuit. This check has caught real bugs.
+- Guides with a closed control loop contain a simulated process (math + transfer function); their `arduinoNote` tells readers to replace it with a sensor.
+
+## 6. History (main milestones)
+
+| Date | Milestone |
+|---|---|
+| Oct 2026 | Original site: lab, masterclasses, Studio. |
+| 20–21 Nov | Personal branding removed (author `alex_eng_aut`). Proper backend: server layer, hashed sessions, owner permissions, migrations, rate limits. Challenges, share links, Arduino exporter rewrite with parity tests. |
+| 21 Nov (overnight) | Block guide pages, sitemap/robots, embed widget, ladder view, progress sync, community gallery. |
+| 21 Nov | Search Console set up, sitemap submitted, homepage and first pages sent for indexing. How-to system built, grown to 100 guides with wire-coverage testing. Fixed: P-only controller kept a hidden integral (simulator and Arduino code). |
+
+## 7. Known gaps
+
+- **Phone layout of the guides is not yet checked.** Google ranks the mobile version; this is the top technical task.
+- **No visitor analytics.** Enable Vercel Analytics (Vercel dashboard → Project → Analytics), then add `@vercel/analytics` to the root layout.
+- No links from other websites yet, so Google rankings will build slowly.
+- Not exportable to Arduino: random, stairway/multifunction switches, calendar timers, frequency trigger, message/softkey blocks, and the simulation-only plant models (DC motor, servo, kinematics).
+- Several masterclasses tell incident stories without sources; verify them or label them as illustrative.
 - `/journal` pages still use the old dark theme and are not linked from navigation.
+- Web Serial "hardware in the loop" for the Arduino export is not started.
 
-## Overnight build (Nov 21, 2026)
+## 8. What to do next (in order)
 
-Shipped to `main`, each with tests, typecheck, lint, build, the API smoke test (71 checks) and browser E2E:
-
-- **Block guides** `/library/<block>`: 74 pages, each with an explanation, the pins, the settings, a live demo, Arduino support and related challenges. Also `sitemap.xml` and `robots.txt`.
-- **Embeddable widget** `/embed#c=...`: the share dialog now gives iframe code. Every other page refuses framing.
-- **Ladder view**: a Ladder tab in the lab, generated from the function blocks with live power flow.
-- **Progress sync**: `challenge_progress` table (migration 006). Local progress is merged into the account on sign-in.
-- **Community gallery** `/gallery`: publishing, open-a-copy (forks), and deletion by the author or the owner (migration 007).
-
-Not verified: the live site after the last push. The production URL was unreachable from the build environment. Open `/api/health`, `/gallery` and `/library/ton` to confirm.
-
-### Monetization (recommendation, nothing built)
-1. Get traffic first. Submit the sitemap in Google Search Console. The block guides and challenges are the SEO entry points.
-2. Run free for 1–2 months and measure. Add Vercel Analytics: in the Vercel dashboard turn on Analytics, then add `@vercel/analytics`.
-3. Then a "Pro" tier (about $5–8/month or $49/year): unlimited private saved circuits, certificate of completion for the challenge track, advanced challenges, Arduino export of more blocks. Keep the lab, the basic challenges and the gallery free. Building this needs your Stripe account.
-4. Later: B2B licences for schools and training centres (classroom progress dashboard), which pays more than individual subscriptions.
-
-## How-to guides (SEO content system)
-
-`/how-to` and `/how-to/<slug>`: currently 100 guides in `src/lib/howto/catalog.ts` + `batch2.ts` … `batch11.ts`, grouped in `src/lib/howto/categories.ts`.
-
-Each guide (`HowTo` in `src/lib/howto/types.ts`) has search-style title and description, a two-sentence answer, the solution circuit (DSL), an I/O table, explanation, steps, mistakes, FAQ (rendered + FAQPage JSON-LD), related blocks and challenges. The page also generates Arduino code from the circuit and an Open Graph image.
-
-**Every circuit is verified** in `tests/howto.test.ts`:
-1. it passes its scenarios with the challenge grader (expectations at time points, `during` share checks, `never` rules on every scan);
-2. it exports to an Arduino Uno with no issues;
-3. **wire coverage**: removing any single wire must fail a scenario. Deliberate defence-in-depth wires are listed in `REDUNDANT_BY_DESIGN` with a reason; wires into display-only outputs are skipped;
-4. every guide is in exactly one category.
-
-To add a guide: write it in a batch file, add its slug to a category, run `node --experimental-strip-types --test tests/howto.test.ts`. If coverage fails, either add a scenario step that tests the wire or simplify the circuit. Coverage has caught real bugs (conveyors restarting after a fault during their run-on, a PI controller with ki = 0 keeping a hidden integral).
-
-Search Console: property `https://www.industrialautomation.website/` verified by `public/google61c0b33a2443c7b1.html` (keep that file). Sitemap submitted; it includes all guides automatically.
+1. **Mobile check and speed** of the how-to pages; fix layout and Core Web Vitals.
+2. **Analytics**: switch it on (see above) to learn which guides people read and whether they press Run.
+3. **Links and visitors**: helpful answers on r/PLC and PLCtalk that link the matching guide; short LinkedIn posts as `alex_eng_aut`; offer the free embed widget to technical-college instructors.
+4. **Read Search Console** from about two weeks after 21 Nov: improve pages ranking in positions 8–20 and write new guides for searches the site nearly ranks for.
+5. **Monetisation**, once traffic is steady (needs a Stripe account): a Pro tier at about $5–8 per month or $49 per year (private saved circuits, completion certificate, advanced challenges, more Arduino export). Keep the lab, guides, basic challenges and gallery free. Later, classroom licences for schools and training centres.
