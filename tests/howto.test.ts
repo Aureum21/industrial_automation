@@ -67,6 +67,7 @@ const REDUNDANT_BY_DESIGN = new Set([
   'parking-bay-guidance-free-spaces zero.Q->n2.A', // same
   'parking-bay-guidance-free-spaces zero.Q->n3.A', // same
   'parking-bay-guidance-free-spaces zero.Q->n4.A', // same
+  'injection-moulding-machine-cycle-plc ejectT.Q->notEjected.A', // the cycle reset one scan later also drops the ejector; kept for a clean step boundary
 ]);
 
 test('every wire in every how-to circuit is covered by a scenario', () => {

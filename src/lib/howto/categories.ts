@@ -13,17 +13,17 @@ export const HOW_TO_CATEGORIES: { title: string; blurb: string; slugs: string[] 
   {
     title: 'Machines and sequences',
     blurb: 'The classic PLC exercises: timed and step sequences.',
-    slugs: ['plc-program-traffic-light', 'four-way-traffic-light-intersection-plc', 'plc-program-drilling-machine', 'plc-program-hydraulic-press', 'punch-press-single-cycle-anti-repeat', 'plc-program-pedestrian-crossing', 'plc-program-car-wash', 'plc-program-washing-machine', 'plc-program-garage-door', 'automatic-sliding-door-plc', 'plc-program-two-floor-elevator', 'pneumatic-cylinder-extend-retract-plc', 'airlock-door-interlock-plc', 'parking-boom-barrier-plc', 'rotary-indexing-table-plc', 'plc-program-microwave-oven', 'plc-program-vending-machine', 'plc-program-coffee-machine', 'railway-level-crossing-control', 'escalator-energy-saving-presence', 'seat-belt-warning-logic'],
+    slugs: ['plc-program-traffic-light', 'four-way-traffic-light-intersection-plc', 'plc-program-drilling-machine', 'plc-program-hydraulic-press', 'punch-press-single-cycle-anti-repeat', 'plc-program-pedestrian-crossing', 'plc-program-car-wash', 'plc-program-washing-machine', 'plc-program-garage-door', 'automatic-sliding-door-plc', 'plc-program-two-floor-elevator', 'pneumatic-cylinder-extend-retract-plc', 'airlock-door-interlock-plc', 'parking-boom-barrier-plc', 'rotary-indexing-table-plc', 'plc-program-microwave-oven', 'plc-program-vending-machine', 'plc-program-coffee-machine', 'railway-level-crossing-control', 'escalator-energy-saving-presence', 'seat-belt-warning-logic', 'cut-to-length-encoder-counting', 'injection-moulding-machine-cycle-plc', 'pressure-decay-leak-test', 'dust-collector-pulse-jet-filter-cleaning'],
   },
   {
     title: 'Conveyors and packaging',
     blurb: 'Filling, sorting, counting and line control.',
-    slugs: ['plc-program-bottle-filling', 'plc-program-conveyor-sorting-boxes', 'plc-program-packaging-counter', 'sequential-conveyor-start-stop', 'conveyor-jam-detection-plc', 'parking-lot-counter-plc', 'shift-register-reject-conveyor', 'belt-slip-underspeed-detection', 'production-counter-reject-rate', 'conveyor-pre-start-warning-horn', 'flow-meter-pulse-totalizer-batch', 'zero-pressure-accumulation-conveyor-zones', 'crane-hoist-up-down-limits-overload', 'conveyor-two-speed-by-backlog', 'delayed-pulse-glue-dispenser-conveyor', 'parking-bay-guidance-free-spaces'],
+    slugs: ['plc-program-bottle-filling', 'plc-program-conveyor-sorting-boxes', 'plc-program-packaging-counter', 'sequential-conveyor-start-stop', 'conveyor-jam-detection-plc', 'parking-lot-counter-plc', 'shift-register-reject-conveyor', 'belt-slip-underspeed-detection', 'production-counter-reject-rate', 'conveyor-pre-start-warning-horn', 'flow-meter-pulse-totalizer-batch', 'zero-pressure-accumulation-conveyor-zones', 'crane-hoist-up-down-limits-overload', 'conveyor-two-speed-by-backlog', 'delayed-pulse-glue-dispenser-conveyor', 'parking-bay-guidance-free-spaces', 'palletizer-layer-and-pallet-counter', 'conveyor-pull-cord-belt-sway-switch'],
   },
   {
     title: 'Tanks, pumps and process',
     blurb: 'Levels, pumps, compressors, heating and analog signals.',
-    slugs: ['tank-level-control-pump-hysteresis', 'pump-control-two-float-switches', 'water-level-indicator-plc', 'duty-standby-pump-alternation', 'sump-pump-lead-lag-high-level', 'plc-program-mixing-tank-batch', 'air-compressor-control-plc', 'heater-thermostat-high-limit-plc', '4-20ma-scaling-plc', 'automatic-transfer-switch-ats-plc', 'greenhouse-control-plc', 'two-speed-dosing-by-weight', 'valve-before-pump-start-sequence', 'fire-pump-jockey-pump-control', 'solar-water-heater-differential-controller', 'fan-staging-by-temperature', 'filter-backwash-sequence-plc', 'generator-load-shedding-plc', 'batch-reactor-heat-hold-cool', 'cip-clean-in-place-sequence', 'tanker-loading-permissives-interlock', 'pump-dry-run-protection-auto-retry'],
+    slugs: ['tank-level-control-pump-hysteresis', 'pump-control-two-float-switches', 'water-level-indicator-plc', 'duty-standby-pump-alternation', 'sump-pump-lead-lag-high-level', 'plc-program-mixing-tank-batch', 'air-compressor-control-plc', 'heater-thermostat-high-limit-plc', '4-20ma-scaling-plc', 'automatic-transfer-switch-ats-plc', 'greenhouse-control-plc', 'two-speed-dosing-by-weight', 'valve-before-pump-start-sequence', 'fire-pump-jockey-pump-control', 'solar-water-heater-differential-controller', 'fan-staging-by-temperature', 'filter-backwash-sequence-plc', 'generator-load-shedding-plc', 'batch-reactor-heat-hold-cool', 'cip-clean-in-place-sequence', 'tanker-loading-permissives-interlock', 'pump-dry-run-protection-auto-retry', 'hydraulic-power-unit-oil-temperature-filter-alarm', 'autoclave-pressure-door-interlock'],
   },
   {
     title: 'Control loops and analog signals',
@@ -33,7 +33,7 @@ export const HOW_TO_CATEGORIES: { title: string; blurb: string; slugs: string[] 
   {
     title: 'Alarms, safety and indication',
     blurb: 'Alarm handling, voting, stack lights and monitoring.',
-    slugs: ['alarm-horn-acknowledge-flashing-light', 'machine-stack-light-tower-plc', '2oo3-voting-logic-plc', 'plc-run-hour-meter-maintenance', 'analog-alarm-delay-deadband', 'street-light-automatic-dusk-dawn', 'burner-management-purge-ignition-sequence', 'first-out-alarm-trip-indication', 'lamp-test-indicator-lights-plc', 'security-alarm-entry-exit-delay'],
+    slugs: ['alarm-horn-acknowledge-flashing-light', 'machine-stack-light-tower-plc', '2oo3-voting-logic-plc', 'plc-run-hour-meter-maintenance', 'analog-alarm-delay-deadband', 'street-light-automatic-dusk-dawn', 'burner-management-purge-ignition-sequence', 'first-out-alarm-trip-indication', 'lamp-test-indicator-lights-plc', 'security-alarm-entry-exit-delay', 'spray-booth-airflow-interlock-purge', 'plc-heartbeat-watchdog-communication'],
   },
   {
     title: 'Basic techniques',
